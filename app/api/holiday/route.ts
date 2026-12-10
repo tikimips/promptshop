@@ -152,9 +152,29 @@ export async function POST(req: Request) {
     return NextResponse.json({ image: d });
   };
 
-  const oa = await tryOpenAI(prompt, faces);
-  if (oa.image) return finish(oa.image);
-  const gm = await tryGemini(prompt, faces);
-  if (gm.image) return finish(gm.image);
-  return NextResponse.json({ error: `${oa.error}; fallback: ${gm.error}` }, { status: 502 });
+  // Some themes get a fallback ladder: if both engines refuse the full
+  // scene, progressively softer variants keep the booth from erroring.
+  const prompts: string[] = [prompt];
+  if (theme === 'grinch') {
+    prompts.push(
+      prompt.replace(
+        ', a grumpy furry green creature in a baggy red Santa coat smirking down from a snowy ledge above the village square',
+        ''
+      ),
+      prompt.replace(
+        /transformed into live-action Whoville residents[^—]*— each person gets a playfully upturned button nose, rosy wind-bitten cheeks and an extravagant gravity-defying swooped hairdo, while keeping their real facial features, skin tone and expressions clearly recognizable — /,
+        ''
+      )
+    );
+  }
+
+  let lastErr = '';
+  for (const p of prompts) {
+    const oa = await tryOpenAI(p, faces);
+    if (oa.image) return finish(oa.image);
+    const gm = await tryGemini(p, faces);
+    if (gm.image) return finish(gm.image);
+    lastErr = `${oa.error}; fallback: ${gm.error}`;
+  }
+  return NextResponse.json({ error: lastErr }, { status: 502 });
 }
