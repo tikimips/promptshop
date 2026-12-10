@@ -27,6 +27,10 @@ const THEMES: Record<string, string> = {
     'in a sparkling winter wonderland at dusk, ice skating together on a frozen pond among snow-dusted pines, strings of fairy lights and a cozy glowing cabin behind them, northern lights shimmering overhead, gentle falling snow',
   santa:
     "inside Santa's bustling toy workshop, surrounded by cheerful elves, piles of wrapped presents, wooden toys and candy canes, the sleigh being loaded through big barn doors behind them, warm golden lantern light",
+  vacation:
+    'posed in front of a suburban family house absurdly overloaded with thousands of blinding Christmas lights covering every surface, an oversized Christmas tree jammed through the front window, a wood-paneled station wagon in the snowy driveway, one person holding a tangled ball of lights, exasperated-but-joyful 1980s holiday-family-comedy energy',
+  grinch:
+    'in a whimsical snow-covered storybook mountain village with curly candy-colored architecture, swirling snowflakes and glowing lanterns, a grumpy furry green creature in a baggy red Santa coat smirking down from a snowy ledge above the village square, playful live-action holiday-fantasy style',
   hanukkah:
     'at a warm festive Hanukkah gathering, lighting a glowing menorah by a window at dusk, spinning dreidels and plates of golden latkes and sufganiyot on the table, blue and silver decorations, soft candlelight glow',
 };
