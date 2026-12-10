@@ -57,7 +57,7 @@ async function tryOpenAI(prompt: string, faces: string[]): Promise<{ image?: str
     form.append('prompt', prompt);
     form.append('size', '1536x1024');
     form.append('quality', 'high');
-    form.append('input_fidelity', 'high');
+    if (model === 'gpt-image-1') form.append('input_fidelity', 'high');
     faces.forEach((f, i) => {
       form.append('image[]', new Blob([Buffer.from(f, 'base64')], { type: 'image/jpeg' }), `face${i + 1}.jpg`);
     });
