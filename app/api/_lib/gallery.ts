@@ -5,7 +5,7 @@ import { put } from '@vercel/blob';
 // Silently does nothing until a Blob store is connected to the project.
 // prefix 'gallery' = the offsite event gallery; 'cindy' = Cindy's gallery
 // (the upload booths).
-const PREFIX_RE = /^(gallery|cindy|site-[a-z0-9-]{2,32})$/;
+const PREFIX_RE = /^(gallery|cindy|holiday26|site-[a-z0-9-]{2,32})$/;
 
 export async function saveToGallery(
   b64: string,

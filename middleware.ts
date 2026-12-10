@@ -118,6 +118,7 @@ export const config = {
     '/sports', '/sports/:path*', '/api/sports', '/api/sports/:path*',
     '/film', '/film/:path*', '/api/film', '/api/film/:path*',
     '/architecture', '/architecture/:path*',
+    '/tve-holiday26', '/tve-holiday26/:path*', '/api/holiday', '/api/holiday/:path*',
     '/tveggo-gallery-26', '/tveggo-gallery-26/:path*', '/api/gallery', '/api/gallery/:path*',
     '/cindy', '/cindy/:path*',
     '/cindy-gallery', '/cindy-gallery/:path*',

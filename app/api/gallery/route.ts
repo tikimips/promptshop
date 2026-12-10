@@ -12,7 +12,7 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const cursor = searchParams.get('cursor') || undefined;
     const g = searchParams.get('g') || '';
-    const prefix = g === 'cindy' || /^site-[a-z0-9-]{2,32}$/.test(g) ? `${g}/` : 'gallery/';
+    const prefix = g === 'cindy' || g === 'holiday26' || /^site-[a-z0-9-]{2,32}$/.test(g) ? `${g}/` : 'gallery/';
     const { blobs, cursor: next, hasMore } = await list({ prefix, limit: 40, cursor });
     return NextResponse.json({
       photos: blobs.map((b) => ({ url: b.url, name: b.pathname.split('/').pop() })),

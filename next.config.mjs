@@ -15,6 +15,8 @@ const nextConfig = {
       { source: '/film', destination: '/film/index.html' },
       { source: '/film/upload', destination: '/film/upload/index.html' },
       { source: '/architecture', destination: '/architecture/index.html' },
+      { source: '/tve-holiday26', destination: '/tve-holiday26/index.html' },
+      { source: '/tve-holiday26/gallery', destination: '/tve-holiday26/gallery/index.html' },
       { source: '/tveggo-gallery-26', destination: '/tveggo-gallery-26/index.html' },
       { source: '/cindy', destination: '/cindy/index.html' },
       { source: '/cindy-gallery', destination: '/cindy-gallery/index.html' },

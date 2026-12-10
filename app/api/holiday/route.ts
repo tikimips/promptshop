@@ -1,0 +1,145 @@
+import { NextResponse } from 'next/server';
+import { saveToGallery } from '../_lib/gallery';
+
+// TVE Holiday '26 booth. Image generation runs on OpenAI's gpt-image-1
+// (high input fidelity keeps real faces intact). If OPENAI_API_KEY is not
+// configured, or OpenAI fails, it falls back to Gemini so the booth never
+// goes dark.
+
+export const maxDuration = 60;
+
+const GEMINI_MODELS = ['gemini-3.1-flash-image', 'gemini-2.5-flash-image'];
+
+const THEMES: Record<string, string> = {
+  lebowski:
+    'lounging in a retro 1970s Los Angeles bowling alley at night, wearing shaggy bathrobes, cozy cardigans and vintage bowling shirts, holding creamy white cocktails, polished wood lanes and an orange ball return glowing behind them, warm amber light, laid-back slacker-comedy energy',
+  kingpin:
+    'as flamboyant 1990s professional ten-pin bowlers at a gaudy televised national championship, sequined and ruffled bowling outfits, outrageous comb-over hairdos, a gleaming trophy and packed arena crowd behind them, broad sports-comedy energy',
+  tenenbaums:
+    'posed as an eccentric formerly-great family in a perfectly symmetrical storybook portrait inside a faded grand New York townhouse, matching red tracksuits, a fur coat, a tennis headband and vintage luggage among them, muted autumn palette, deadpan expressions, meticulous symmetrical art-house composition',
+  cheese:
+    'mid-tumble chasing a giant wheel of cheese down an impossibly steep green English hillside, grass flying, limbs flailing joyfully, a crowd of cheering spectators lining the hill, overcast British sky, chaotic sports-photography action shot',
+  darts:
+    'as professional darts players mid-throw at the glowing oche of a rowdy packed darts arena, sparkly walk-on shirts, the crowd in fancy dress waving giant foam hands and pint glasses, confetti falling, dramatic television lighting',
+  sweater:
+    'wearing spectacularly tacky knitted holiday sweaters with pom-poms and tinsel, posed proudly in a cheesy 1980s studio portrait with a laser-beam backdrop, soft glamour lighting, gentle lens haze',
+  wonderland:
+    'in a sparkling winter wonderland at dusk, ice skating together on a frozen pond among snow-dusted pines, strings of fairy lights and a cozy glowing cabin behind them, northern lights shimmering overhead, gentle falling snow',
+  santa:
+    "inside Santa's bustling toy workshop, surrounded by cheerful elves, piles of wrapped presents, wooden toys and candy canes, the sleigh being loaded through big barn doors behind them, warm golden lantern light",
+  hanukkah:
+    'at a warm festive Hanukkah gathering, lighting a glowing menorah by a window at dusk, spinning dreidels and plates of golden latkes and sufganiyot on the table, blue and silver decorations, soft candlelight glow',
+};
+
+function buildPrompt(theme: string, n: number): string {
+  const subject =
+    n === 1
+      ? 'the person in the attached photo'
+      : `the ${n} people in the ${n} attached photos together in one single scene — the image must contain exactly ${n} people, one per attached photo, posed together naturally as a group —`;
+  return (
+    `A photorealistic, cinematic photograph of ${subject} ${THEMES[theme]}. ` +
+    "Each person must preserve that person's real facial features, expression, skin tone, apparent age, gender and hair exactly, with faces fully visible. " +
+    'Blend everyone seamlessly into the scene with matching lighting, color grading, grain and camera angle so it looks like one single professionally shot photograph, not a collage or paste. ' +
+    'Landscape orientation, composed with every face comfortably inside the frame, at least 5% away from every edge. No text, no watermark, no logo.'
+  );
+}
+
+async function tryOpenAI(prompt: string, faces: string[]): Promise<{ image?: string; error: string }> {
+  const key = process.env.OPENAI_API_KEY;
+  if (!key) return { error: 'OPENAI_API_KEY not configured' };
+  try {
+    const form = new FormData();
+    form.append('model', 'gpt-image-1');
+    form.append('prompt', prompt);
+    form.append('size', '1536x1024');
+    form.append('quality', 'high');
+    form.append('input_fidelity', 'high');
+    faces.forEach((f, i) => {
+      form.append('image[]', new Blob([Buffer.from(f, 'base64')], { type: 'image/jpeg' }), `face${i + 1}.jpg`);
+    });
+    const r = await fetch('https://api.openai.com/v1/images/edits', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}` },
+      body: form,
+    });
+    const j = await r.json();
+    if (!r.ok) {
+      return { error: `openai ${r.status}: ${String(j?.error?.message || '').slice(0, 300)}` };
+    }
+    const b64 = j?.data?.[0]?.b64_json;
+    if (b64) return { image: b64, error: '' };
+    return { error: 'no image in openai response' };
+  } catch (e) {
+    return { error: e instanceof Error ? e.message : 'openai fetch failed' };
+  }
+}
+
+async function tryGemini(prompt: string, faces: string[]): Promise<{ image?: string; error: string }> {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) return { error: 'GEMINI_API_KEY not configured' };
+  const parts: object[] = [{ text: prompt }];
+  for (const f of faces) parts.push({ inline_data: { mime_type: 'image/jpeg', data: f } });
+  let lastError = 'all models failed';
+  for (const model of GEMINI_MODELS) {
+    try {
+      const r = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify({
+            contents: [{ parts }],
+            generationConfig: {
+              responseModalities: ['TEXT', 'IMAGE'],
+              imageConfig: { aspectRatio: '3:2' },
+            },
+          }),
+        }
+      );
+      if (!r.ok) {
+        lastError = `gemini http ${r.status}: ${(await r.text()).slice(0, 300)}`;
+        continue;
+      }
+      const j = await r.json();
+      const ps = j?.candidates?.[0]?.content?.parts || [];
+      for (const p of ps) {
+        const d = p?.inlineData?.data || p?.inline_data?.data;
+        if (d) return { image: d, error: '' };
+      }
+      lastError = 'no image in gemini response';
+    } catch (e) {
+      lastError = e instanceof Error ? e.message : 'gemini fetch failed';
+    }
+  }
+  return { error: lastError };
+}
+
+export async function POST(req: Request) {
+  let body: { imagesB64?: string[]; imageB64?: string; theme?: string };
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: 'invalid JSON' }, { status: 400 });
+  }
+  const faces: string[] = Array.isArray(body?.imagesB64)
+    ? body.imagesB64.filter((f) => typeof f === 'string' && f.length > 0).slice(0, 5)
+    : body?.imageB64
+      ? [String(body.imageB64)]
+      : [];
+  if (!faces.length) {
+    return NextResponse.json({ error: 'imagesB64 required' }, { status: 400 });
+  }
+  const theme = THEMES[String(body.theme)] ? String(body.theme) : 'wonderland';
+  const prompt = buildPrompt(theme, faces.length);
+
+  const finish = async (d: string) => {
+    await saveToGallery(d, `holiday-${theme}`, 'holiday26').catch(() => {});
+    return NextResponse.json({ image: d });
+  };
+
+  const oa = await tryOpenAI(prompt, faces);
+  if (oa.image) return finish(oa.image);
+  const gm = await tryGemini(prompt, faces);
+  if (gm.image) return finish(gm.image);
+  return NextResponse.json({ error: `${oa.error}; fallback: ${gm.error}` }, { status: 502 });
+}

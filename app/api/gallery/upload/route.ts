@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     if (!buf.length) return NextResponse.json({ error: 'empty body' }, { status: 400 });
     if (buf.length > 8 * 1024 * 1024) return NextResponse.json({ error: 'file too large' }, { status: 400 });
     const g = url.searchParams.get('g') || '';
-    const prefix = g === 'cindy' || /^site-[a-z0-9-]{2,32}$/.test(g) ? g : 'gallery';
+    const prefix = g === 'cindy' || g === 'holiday26' || /^site-[a-z0-9-]{2,32}$/.test(g) ? g : 'gallery';
     const key = `${prefix}/${String(1e13 - ts).padStart(13, '0')}_upload.jpg`;
     const blob = await put(key, buf, {
       access: 'public',
