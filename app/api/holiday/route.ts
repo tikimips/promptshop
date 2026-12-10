@@ -39,6 +39,7 @@ function buildPrompt(theme: string, n: number): string {
   return (
     `A photorealistic, cinematic photograph of ${subject} ${THEMES[theme]}. ` +
     "Each person must preserve that person's real facial features, expression, skin tone, apparent age, gender and hair exactly, with faces fully visible. " +
+    'The ONLY featured people in the image are the ones from the attached photo(s) — never add any other person standing with them, next to them or near them. Any additional figures must be either the theme\'s own characters (Santa, elves, mascots, cartoon creatures) or a clearly distant, out-of-focus background crowd, never strangers sharing the foreground. ' +
     'Blend everyone seamlessly into the scene with matching lighting, color grading, grain and camera angle so it looks like one single professionally shot photograph, not a collage or paste. ' +
     'Landscape orientation, composed with every face comfortably inside the frame, at least 5% away from every edge. No text, no watermark, no logo.'
   );
