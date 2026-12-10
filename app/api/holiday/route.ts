@@ -44,12 +44,16 @@ function buildPrompt(theme: string, n: number): string {
   );
 }
 
+const OPENAI_MODELS = ['gpt-image-1', 'gpt-image-1-mini'];
+
 async function tryOpenAI(prompt: string, faces: string[]): Promise<{ image?: string; error: string }> {
   const key = process.env.OPENAI_API_KEY;
   if (!key) return { error: 'OPENAI_API_KEY not configured' };
+  let lastError = 'all openai models failed';
+  for (const model of OPENAI_MODELS) {
   try {
     const form = new FormData();
-    form.append('model', 'gpt-image-1');
+    form.append('model', model);
     form.append('prompt', prompt);
     form.append('size', '1536x1024');
     form.append('quality', 'high');
@@ -64,14 +68,17 @@ async function tryOpenAI(prompt: string, faces: string[]): Promise<{ image?: str
     });
     const j = await r.json();
     if (!r.ok) {
-      return { error: `openai ${r.status}: ${String(j?.error?.message || '').slice(0, 300)}` };
+      lastError = `openai ${r.status}: ${String(j?.error?.message || '').slice(0, 300)}`;
+      continue;
     }
     const b64 = j?.data?.[0]?.b64_json;
     if (b64) return { image: b64, error: '' };
-    return { error: 'no image in openai response' };
+    lastError = 'no image in openai response';
   } catch (e) {
-    return { error: e instanceof Error ? e.message : 'openai fetch failed' };
+    lastError = e instanceof Error ? e.message : 'openai fetch failed';
   }
+  }
+  return { error: lastError };
 }
 
 async function tryGemini(prompt: string, faces: string[]): Promise<{ image?: string; error: string }> {
