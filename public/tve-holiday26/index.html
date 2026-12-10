@@ -125,6 +125,25 @@
     box-shadow: 0 0 24px rgba(46,234,109,.5); text-transform: uppercase; }
   #printBtn:active { transform: translateX(-50%) scale(.94); }
 
+
+  /* ===== Holiday attract dressing ===== */
+  .lights { position: absolute; top: 0; left: 0; right: 0; height: 14px; z-index: 2; display: flex; justify-content: space-around; pointer-events: none; }
+  .lights i { width: 14px; height: 14px; border-radius: 50%; margin-top: 6px; animation: twinkle 1.6s ease-in-out infinite; }
+  .lights i:nth-child(4n+1) { background: #ff5252; box-shadow: 0 0 12px #ff5252; }
+  .lights i:nth-child(4n+2) { background: #ffd23f; box-shadow: 0 0 12px #ffd23f; animation-delay: .4s; }
+  .lights i:nth-child(4n+3) { background: #2eea6d; box-shadow: 0 0 12px #2eea6d; animation-delay: .8s; }
+  .lights i:nth-child(4n+4) { background: #4fc3f7; box-shadow: 0 0 12px #4fc3f7; animation-delay: 1.2s; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  .deco { position: absolute; z-index: 1; pointer-events: none; animation: bob 4.5s ease-in-out infinite; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-16px) rotate(4deg); } }
+  .obll { position: absolute; z-index: 1; width: 64px; height: 64px; border-radius: 50%; pointer-events: none; animation: bob 5.5s ease-in-out infinite; }
+  .obll::before { content: ''; position: absolute; top: -9px; left: 50%; transform: translateX(-50%); width: 14px; height: 10px; border-radius: 3px; background: #d4af37; }
+  .obll.r { background: radial-gradient(circle at 32% 28%, #ff8a80 0%, #e53935 45%, #8e0000 100%); }
+  .obll.g { background: radial-gradient(circle at 32% 28%, #7ee2a0 0%, #1b9e4b 45%, #0b4d23 100%); }
+  .obll.gold { background: radial-gradient(circle at 32% 28%, #ffe082 0%, #d4af37 45%, #7a5c00 100%); }
+  .obll::after { content: ''; position: absolute; top: 34%; left: 30%; width: 9px; height: 9px; border-radius: 50%;
+    background: rgba(0,0,0,.55); box-shadow: 16px -6px 0 rgba(0,0,0,.55), 8px 12px 0 rgba(0,0,0,.55); }
+
   canvas.work { display: none; }
   #orientPortrait, #orientLandscape { display: none !important; }
 </style>
@@ -133,6 +152,20 @@
 
   <!-- Screen 1: Attract -->
   <div id="attract" class="screen active">
+    <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="deco" style="top:12%;left:7%;font-size:4.2rem;">🎳</span>
+    <span class="deco" style="top:58%;left:4%;font-size:3.2rem;animation-delay:1.2s;">🎄</span>
+    <span class="deco" style="top:80%;left:12%;font-size:3.4rem;animation-delay:.6s;">🎁</span>
+    <span class="deco" style="top:30%;left:14%;font-size:2.6rem;animation-delay:2.1s;">🧦</span>
+    <span class="deco" style="top:14%;right:8%;font-size:4.2rem;animation-delay:.9s;">🎳</span>
+    <span class="deco" style="top:52%;right:5%;font-size:3.4rem;animation-delay:1.7s;">⛄</span>
+    <span class="deco" style="top:78%;right:11%;font-size:3rem;animation-delay:.3s;">🔔</span>
+    <span class="deco" style="top:33%;right:15%;font-size:2.6rem;animation-delay:2.6s;">❄️</span>
+    <span class="deco" style="top:6%;left:42%;font-size:2.4rem;animation-delay:1.4s;">⭐</span>
+    <span class="deco" style="bottom:6%;left:40%;font-size:3.6rem;animation-delay:2s;">🎳</span>
+    <span class="obll r" style="top:70%;left:22%;animation-delay:.8s;"></span>
+    <span class="obll g" style="top:22%;right:24%;animation-delay:1.9s;"></span>
+    <span class="obll gold" style="bottom:12%;right:22%;animation-delay:.2s;"></span>
     <div class="cam-wrap">
       <span class="cam">📸</span>
       <span class="spark s1">🎄</span>
@@ -231,6 +264,8 @@
     { key: 'blades',     name: 'Blades of Glory',   emoji: '\u26F8\uFE0F', bg: '#102036', fg: '#bfe6ff', sh: '#060e18' },
     { key: 'wizard',     name: 'Harry Potter',      emoji: '\uD83E\uDE84', bg: '#1a1430', fg: '#ffd23f', sh: '#0a081a' },
     { key: 'vacation',   name: 'Christmas Vacation', emoji: '\uD83D\uDCA1', bg: '#1a2a12', fg: '#ffd23f', sh: '#0b1408' },
+    { key: 'charliebrown', name: 'Charlie Brown Christmas', emoji: '\uD83D\uDC36', bg: '#14222e', fg: '#ffd23f', sh: '#081018' },
+    { key: 'rudolph',    name: 'Rudolph',           emoji: '\uD83E\uDD8C', bg: '#2a1212', fg: '#ff7b7b', sh: '#140808' },
     { key: 'grinch',     name: 'How the Grinch Stole Christmas',        emoji: '\uD83D\uDC9A', bg: '#123a1a', fg: '#9fe2a0', sh: '#081c0c' }
   ];
 

@@ -23,8 +23,12 @@ const THEMES: Record<string, string> = {
     'in a sparkling winter wonderland at dusk, ice skating together on a frozen pond among snow-dusted pines, strings of fairy lights and a cozy glowing cabin behind them, northern lights shimmering overhead, gentle falling snow',
   vacation:
     'posed in front of a suburban family house absurdly overloaded with thousands of blinding Christmas lights covering every surface, an oversized Christmas tree jammed through the front window, a wood-paneled station wagon in the snowy driveway, one person holding a tangled ball of lights, exasperated-but-joyful 1980s holiday-family-comedy energy',
+  charliebrown:
+    'rendered as hand-drawn 1960s television holiday-special cartoon characters with simple rounded faces, dot eyes and warm squiggly smiles, gathered on a snowy outdoor stage around a tiny sparse sagging Christmas tree bending under a single red ornament, a happy little beagle dancing on top of a red doghouse nearby, flat mid-century cartoon backgrounds, soft pastel snow and a gentle jazz-piano winter-night mood',
+  rudolph:
+    'rendered as vintage 1960s stop-motion holiday-special puppets with charming simplified felt-and-wood doll features and visible hand-crafted texture, standing in a sparkling stylized snowbank landscape of ice and pine trees beside a young fawn reindeer whose bright red nose glows like a lightbulb, a jolly snowman strumming a banjo and striped candy-cane signposts nearby, warm retro Christmas-card lighting',
   grinch:
-    'transformed into live-action Whoville residents in a whimsical live-action storybook holiday-fantasy style — each person gets a playfully upturned button nose, rosy wind-bitten cheeks and an extravagant gravity-defying swooped hairdo, while keeping their real facial features, skin tone and expressions clearly recognizable — in a snow-covered storybook mountain village with curly candy-colored architecture, swirling snowflakes and glowing lanterns, a grumpy furry green creature in a baggy red Santa coat smirking down from a snowy ledge above the village square',
+    'transformed into live-action Whoville residents in a whimsical live-action storybook holiday-fantasy style — each person gets a playfully upturned button nose, rosy wind-bitten cheeks and an extravagant gravity-defying swooped hairdo, while keeping their real facial features, skin tone and expressions clearly recognizable — in a snow-covered storybook mountain village with curly candy-colored architecture, swirling snowflakes and glowing lanterns, a grumpy furry green creature in a baggy red Santa coat sneaking INTO the photo from one side — only about half of his body visible, cut off by the edge of the frame as if caught mid-creep, smirking right at the camera',
   blades:
     'as flamboyant competitive pairs figure skaters striking a dramatic routine pose on Olympic ice, outrageously sequined, feathered and skin-tight skating costumes, a spray of shaved ice, dramatic arena spotlights and a packed roaring crowd, absurd 2000s sports-comedy energy',
   wizard:
@@ -40,10 +44,17 @@ function buildPrompt(theme: string, n: number): string {
     n === 1
       ? 'HARD RULE — HEADCOUNT: this image contains EXACTLY ONE human being: the person from the attached photo. No second adult or companion appears anywhere in the foreground or midground. '
       : `HARD RULE — HEADCOUNT: this image contains EXACTLY ${n} human beings: the people from the attached photos, no one else. `;
+  const stylized = theme === 'charliebrown' || theme === 'rudolph' || theme === 'grinch';
+  const opening = stylized
+    ? `A beautifully crafted holiday scene of ${subject} ${THEMES[theme]}. `
+    : `A photorealistic, cinematic photograph of ${subject} ${THEMES[theme]}. `;
+  const preserve = stylized
+    ? 'Within the described art style, each person stays clearly recognizable — same hair, coloring, apparent age, gender, expression and overall look. '
+    : "Each person must preserve that person's real facial features, expression, skin tone, apparent age, gender and hair exactly, with faces fully visible. ";
   return (
     headcount +
-    `A photorealistic, cinematic photograph of ${subject} ${THEMES[theme]}. ` +
-    "Each person must preserve that person's real facial features, expression, skin tone, apparent age, gender and hair exactly, with faces fully visible. " +
+    opening +
+    preserve +
     'The ONLY featured people in the image are the ones from the attached photo(s) — never add any other person standing with them, next to them or near them. Any additional figures must be either the theme\'s own characters (Santa, elves, mascots, cartoon creatures) or a clearly distant, out-of-focus background crowd, never strangers sharing the foreground. ' +
     'Blend everyone seamlessly into the scene with matching lighting, color grading, grain and camera angle so it looks like one single professionally shot photograph, not a collage or paste. ' +
     'If the scene description mentions plural clothing, drinks or props, they belong only to the people from the attached photo(s). ' +
@@ -158,7 +169,7 @@ export async function POST(req: Request) {
   if (theme === 'grinch') {
     prompts.push(
       prompt.replace(
-        ', a grumpy furry green creature in a baggy red Santa coat smirking down from a snowy ledge above the village square',
+        ', a grumpy furry green creature in a baggy red Santa coat sneaking INTO the photo from one side — only about half of his body visible, cut off by the edge of the frame as if caught mid-creep, smirking right at the camera',
         ''
       ),
       prompt.replace(
