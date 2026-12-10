@@ -29,18 +29,22 @@
     color: #ffd7dc; padding: .6rem 1.4rem; border-radius: 999px; font-size: .95rem; display: none; white-space: nowrap; }
 
   /* ===== Screen 2: Team select ===== */
-  #teamSelect { background: radial-gradient(ellipse at 50% 20%, #471019 0%, #140508 75%); z-index: 26; padding: 2rem; }
-  #teamSelect h2 { font-size: clamp(1.6rem, 4.5vw, 3rem); font-weight: 900; text-transform: uppercase; letter-spacing: .1em;
-    color: #ffd23f; text-shadow: 3px 3px 0 #8a1522; margin-bottom: 1.8rem; animation: pulse 1.8s ease-in-out infinite; }
-  #teamGrid { display: grid; grid-template-columns: repeat(5, minmax(130px, 1fr)); gap: clamp(.7rem, 1.6vw, 1.2rem);
-    width: min(96vw, 1250px); }
+  #teamSelect { background: radial-gradient(ellipse at 50% 20%, #471019 0%, #140508 75%); z-index: 26;
+    padding: 2rem 2rem 1.4rem; flex-direction: column; align-items: center; justify-content: flex-start; }
+  #teamSelect h2 { font-size: clamp(1.3rem, 3.6vw, 2.4rem); font-weight: 900; text-transform: uppercase; letter-spacing: .1em;
+    color: #ffd23f; text-shadow: 3px 3px 0 #8a1522; margin-bottom: 1.1rem; animation: pulse 1.8s ease-in-out infinite; flex: 0 0 auto; }
+  /* Every tile fits on screen: the grid takes the remaining height and rows share it */
+  #teamGrid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 1fr; gap: clamp(.6rem, 1.3vw, 1.1rem); width: min(96vw, 1250px); overflow: hidden; }
+  .team-tile { min-height: 0; height: 100%; }
+  .film-logo { height: 100%; min-height: 0; }
   @media (max-width: 900px) { #teamGrid { grid-template-columns: repeat(3, 1fr); } }
-  @media (max-width: 900px) { #teamGrid { grid-template-columns: repeat(3, 1fr); } }
-  .team-tile { background: #26101a; border: 3px solid #ffffff22; border-radius: 18px; cursor: pointer; padding: 1rem .6rem;
-    display: flex; flex-direction: column; align-items: center; gap: .7rem; transition: transform .12s, border-color .15s; font-family: inherit; }
+  @media (max-width: 560px) { #teamGrid { grid-template-columns: repeat(2, 1fr); overflow-y: auto; grid-auto-rows: minmax(140px, auto); } }
+  .team-tile { background: #26101a; border: 3px solid #ffffff22; border-radius: 18px; cursor: pointer; padding: .7rem .6rem;
+    display: flex; flex-direction: column; align-items: center; gap: .5rem; transition: transform .12s, border-color .15s; font-family: inherit; }
   .team-tile:active { transform: scale(.94); }
   .team-tile:hover { border-color: #ffd23f; }
-  .film-logo { width: 100%; aspect-ratio: 2 / 3; border-radius: 12px; display: flex; flex-direction: column;
+  .film-logo { width: 100%; border-radius: 12px; display: flex; flex-direction: column;
     align-items: center; justify-content: center; gap: .4rem; padding: .5rem; }
   .team-tile img.poster { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 12px; display: block; }
   .team-tile .p-name { font-size: clamp(.75rem, 1.5vw, .95rem); font-weight: 700; color: #fff; text-align: center; margin-top: .45rem; }
