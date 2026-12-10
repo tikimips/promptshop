@@ -36,12 +36,19 @@ function buildPrompt(theme: string, n: number): string {
     n === 1
       ? 'the person in the attached photo'
       : `the ${n} people in the ${n} attached photos together in one single scene — the image must contain exactly ${n} people, one per attached photo, posed together naturally as a group —`;
+  const headcount =
+    n === 1
+      ? 'HARD RULE — HEADCOUNT: this image contains EXACTLY ONE human being: the person from the attached photo. No second adult or companion appears anywhere in the foreground or midground. '
+      : `HARD RULE — HEADCOUNT: this image contains EXACTLY ${n} human beings: the people from the attached photos, no one else. `;
   return (
+    headcount +
     `A photorealistic, cinematic photograph of ${subject} ${THEMES[theme]}. ` +
     "Each person must preserve that person's real facial features, expression, skin tone, apparent age, gender and hair exactly, with faces fully visible. " +
     'The ONLY featured people in the image are the ones from the attached photo(s) — never add any other person standing with them, next to them or near them. Any additional figures must be either the theme\'s own characters (Santa, elves, mascots, cartoon creatures) or a clearly distant, out-of-focus background crowd, never strangers sharing the foreground. ' +
     'Blend everyone seamlessly into the scene with matching lighting, color grading, grain and camera angle so it looks like one single professionally shot photograph, not a collage or paste. ' +
-    'Landscape orientation, composed with every face comfortably inside the frame, at least 5% away from every edge. No text, no watermark, no logo.'
+    'If the scene description mentions plural clothing, drinks or props, they belong only to the people from the attached photo(s). ' +
+    'Landscape orientation, composed with every face comfortably inside the frame, at least 5% away from every edge. No text, no watermark, no logo. ' +
+    (n === 1 ? 'Final check: exactly one human in the frame.' : `Final check: exactly ${n} humans in the frame.`)
   );
 }
 
