@@ -17,22 +17,18 @@ const THEMES: Record<string, string> = {
     'as flamboyant 1990s professional ten-pin bowlers at a gaudy televised national championship, sequined and ruffled bowling outfits, outrageous comb-over hairdos, a gleaming trophy and packed arena crowd behind them, broad sports-comedy energy',
   cheese:
     'mid-tumble chasing a giant wheel of cheese down an impossibly steep green English hillside, grass flying, limbs flailing joyfully, a crowd of cheering spectators lining the hill, overcast British sky, chaotic sports-photography action shot',
-  darts:
-    'as professional darts players mid-throw at the glowing oche of a rowdy packed darts arena, sparkly walk-on shirts, the crowd in fancy dress waving giant foam hands and pint glasses, confetti falling, dramatic television lighting',
   sweater:
     'wearing spectacularly tacky knitted holiday sweaters with pom-poms and tinsel, posed proudly in a cheesy 1980s studio portrait with a laser-beam backdrop, soft glamour lighting, gentle lens haze',
   wonderland:
     'in a sparkling winter wonderland at dusk, ice skating together on a frozen pond among snow-dusted pines, strings of fairy lights and a cozy glowing cabin behind them, northern lights shimmering overhead, gentle falling snow',
-  santa:
-    "inside Santa's bustling toy workshop, surrounded by cheerful elves, piles of wrapped presents, wooden toys and candy canes, the sleigh being loaded through big barn doors behind them, warm golden lantern light",
   vacation:
     'posed in front of a suburban family house absurdly overloaded with thousands of blinding Christmas lights covering every surface, an oversized Christmas tree jammed through the front window, a wood-paneled station wagon in the snowy driveway, one person holding a tangled ball of lights, exasperated-but-joyful 1980s holiday-family-comedy energy',
   grinch:
-    'in a whimsical snow-covered storybook mountain village with curly candy-colored architecture, swirling snowflakes and glowing lanterns, a grumpy furry green creature in a baggy red Santa coat smirking down from a snowy ledge above the village square, playful live-action holiday-fantasy style',
+    'transformed into live-action Whoville residents in the whimsical storybook style of the Grinch holiday movie — each person gets a playfully upturned button nose, rosy wind-bitten cheeks and an extravagant gravity-defying swooped hairdo, while keeping their real facial features, skin tone and expressions clearly recognizable — in a snow-covered storybook mountain village with curly candy-colored architecture, swirling snowflakes and glowing lanterns, a grumpy furry green creature in a baggy red Santa coat smirking down from a snowy ledge above the village square',
+  blades:
+    'as flamboyant competitive pairs figure skaters striking a dramatic routine pose on Olympic ice, outrageously sequined, feathered and skin-tight skating costumes, a spray of shaved ice, dramatic arena spotlights and a packed roaring crowd, absurd 2000s sports-comedy energy',
   wizard:
     'as wizards in flowing dark hooded school robes with striped house scarves, each holding a glowing wand mid-spell, inside a candlelit grand stone castle great hall with hundreds of floating candles, long banquet tables and owls swooping overhead, magical golden light, cinematic fantasy-adventure style',
-  hanukkah:
-    'at a warm festive Hanukkah gathering, lighting a glowing menorah by a window at dusk, spinning dreidels and plates of golden latkes and sufganiyot on the table, blue and silver decorations, soft candlelight glow',
 };
 
 function buildPrompt(theme: string, n: number): string {
