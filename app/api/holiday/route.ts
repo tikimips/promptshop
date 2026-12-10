@@ -15,8 +15,6 @@ const THEMES: Record<string, string> = {
     'lounging in a retro 1970s Los Angeles bowling alley at night, wearing shaggy bathrobes, cozy cardigans and vintage bowling shirts, holding creamy white cocktails, polished wood lanes and an orange ball return glowing behind them, warm amber light, laid-back slacker-comedy energy',
   kingpin:
     'as flamboyant 1990s professional ten-pin bowlers at a gaudy televised national championship, sequined and ruffled bowling outfits, outrageous comb-over hairdos, a gleaming trophy and packed arena crowd behind them, broad sports-comedy energy',
-  tenenbaums:
-    'posed as an eccentric formerly-great family in a perfectly symmetrical storybook portrait inside a faded grand New York townhouse, matching red tracksuits, a fur coat, a tennis headband and vintage luggage among them, muted autumn palette, deadpan expressions, meticulous symmetrical art-house composition',
   cheese:
     'mid-tumble chasing a giant wheel of cheese down an impossibly steep green English hillside, grass flying, limbs flailing joyfully, a crowd of cheering spectators lining the hill, overcast British sky, chaotic sports-photography action shot',
   darts:
@@ -31,6 +29,8 @@ const THEMES: Record<string, string> = {
     'posed in front of a suburban family house absurdly overloaded with thousands of blinding Christmas lights covering every surface, an oversized Christmas tree jammed through the front window, a wood-paneled station wagon in the snowy driveway, one person holding a tangled ball of lights, exasperated-but-joyful 1980s holiday-family-comedy energy',
   grinch:
     'in a whimsical snow-covered storybook mountain village with curly candy-colored architecture, swirling snowflakes and glowing lanterns, a grumpy furry green creature in a baggy red Santa coat smirking down from a snowy ledge above the village square, playful live-action holiday-fantasy style',
+  wizard:
+    'as wizards in flowing dark hooded school robes with striped house scarves, each holding a glowing wand mid-spell, inside a candlelit grand stone castle great hall with hundreds of floating candles, long banquet tables and owls swooping overhead, magical golden light, cinematic fantasy-adventure style',
   hanukkah:
     'at a warm festive Hanukkah gathering, lighting a glowing menorah by a window at dusk, spinning dreidels and plates of golden latkes and sufganiyot on the table, blue and silver decorations, soft candlelight glow',
 };
