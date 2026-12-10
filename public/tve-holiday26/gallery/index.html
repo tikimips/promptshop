@@ -6,18 +6,18 @@
 <title>TVE Holiday '26 — Gallery</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { background: #0b0b12; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'San Francisco', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; }
+  html, body { background: radial-gradient(ellipse at 50% 0%, #0e3a1e 0%, #04140a 72%) fixed #04140a; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'San Francisco', 'Helvetica Neue', Arial, sans-serif; font-weight: 500; }
 
-  header { position: sticky; top: 0; z-index: 10; background: rgba(11,11,18,.85); backdrop-filter: blur(10px);
-    padding: max(.9rem, env(safe-area-inset-top)) 1rem .9rem; text-align: center; border-bottom: 1px solid #ffffff14; }
-  header h1 { font-size: clamp(1.1rem, 3.5vw, 1.5rem); font-weight: 500; letter-spacing: .04em; }
+  header { position: sticky; top: 0; z-index: 10; background: rgba(5,20,11,.88); backdrop-filter: blur(10px);
+    padding: calc(max(.9rem, env(safe-area-inset-top)) + 14px) 1rem .9rem; text-align: center; border-bottom: 1px solid #ffd23f33; }
+  header h1 { font-size: clamp(1.1rem, 3.5vw, 1.5rem); font-weight: 700; letter-spacing: .05em; color: #ffd23f; text-shadow: 2px 2px 0 #8a1522; }
   header h1 span { color: #ffffff; }
 
   #grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 4px; max-width: 1400px; margin: 0 auto; }
   @media (max-width: 1000px) { #grid { grid-template-columns: repeat(4, 1fr); } }
   @media (max-width: 760px)  { #grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 520px)  { #grid { grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 6px; } }
-  .cell { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 4px; cursor: pointer; background: #16161f; }
+  .cell { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 4px; cursor: pointer; background: #0e2416; }
   .cell img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .15s; }
   @media (hover: hover) { .cell:hover img { transform: scale(1.05); } }
 
@@ -54,11 +54,30 @@
     color: #000000; font-weight: 500; padding: .7rem 1.5rem; border-radius: 999px; z-index: 60; cursor: pointer;
     opacity: 0; visibility: hidden; transition: transform .3s, opacity .3s, visibility .3s; }
   #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; visibility: visible; }
+
+  /* ===== Festive dressing (matches the booth) ===== */
+  .lights { position: absolute; top: 0; left: 0; right: 0; height: 14px; display: flex; justify-content: space-around; pointer-events: none; }
+  .lights i { width: 12px; height: 12px; border-radius: 50%; margin-top: 5px; animation: twinkle 1.6s ease-in-out infinite; }
+  .lights i:nth-child(4n+1) { background: #ff5252; box-shadow: 0 0 10px #ff5252; }
+  .lights i:nth-child(4n+2) { background: #ffd23f; box-shadow: 0 0 10px #ffd23f; animation-delay: .4s; }
+  .lights i:nth-child(4n+3) { background: #2eea6d; box-shadow: 0 0 10px #2eea6d; animation-delay: .8s; }
+  .lights i:nth-child(4n+4) { background: #4fc3f7; box-shadow: 0 0 10px #4fc3f7; animation-delay: 1.2s; }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  #festive { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  .deco { position: absolute; pointer-events: none; animation: bob 4.5s ease-in-out infinite; filter: drop-shadow(0 4px 10px rgba(0,0,0,.45)); }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
+  .obll { position: absolute; pointer-events: none; width: 40px; height: 40px; border-radius: 50%; animation: bob 5.5s ease-in-out infinite; }
+  .obll::before { content: ''; position: absolute; top: -7px; left: 50%; transform: translateX(-50%); width: 10px; height: 7px; border-radius: 2px; background: #d4af37; }
+  .obll.r { background: radial-gradient(circle at 32% 28%, #ff8a80 0%, #e53935 45%, #8e0000 100%); }
+  .obll.g { background: radial-gradient(circle at 32% 28%, #7ee2a0 0%, #1b9e4b 45%, #0b4d23 100%); }
+  .obll::after { content: ''; position: absolute; top: 34%; left: 30%; width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(0,0,0,.55); box-shadow: 10px -4px 0 rgba(0,0,0,.55), 5px 8px 0 rgba(0,0,0,.55); }
 </style>
 </head>
 <body>
 
-<header>
+<header style="position:sticky;">
+  <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <h1>TVE HOLIDAY '26 <span>PHOTO GALLERY</span></h1>
 </header>
 
@@ -67,6 +86,15 @@
 <div id="sentinel"></div>
 <footer id="foot" style="display:none;text-align:center;color:#8b8b9e;font-size:.9rem;line-height:1.6;font-weight:500;padding:2rem 1rem 3rem;">Slack Mike Macadaan if anything breaks here</footer>
 
+
+<div id="festive">
+  <span class="deco" style="top:14%;left:1.5%;font-size:2rem;">🎳</span>
+  <span class="deco" style="top:14%;right:1.5%;font-size:2rem;animation-delay:1.1s;">🎳</span>
+  <span class="deco" style="top:52%;left:1%;font-size:1.7rem;animation-delay:2.2s;">❄️</span>
+  <span class="deco" style="top:52%;right:1%;font-size:1.7rem;animation-delay:.7s;">❄️</span>
+  <span class="obll r" style="bottom:3%;left:2%;animation-delay:.5s;"></span>
+  <span class="obll g" style="bottom:3%;right:2%;animation-delay:1.7s;"></span>
+</div>
 <div id="lightbox">
   <div id="lbTop">
     <button class="lb-btn" id="lbClose">✕ Close</button>
