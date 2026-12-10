@@ -347,6 +347,19 @@
     loadPoster(btn, t, 0);
   });
 
+  // Gallery tile at the end of the scene grid
+  (function () {
+    var gal = document.createElement('button');
+    gal.className = 'team-tile';
+    gal.innerHTML =
+      '<div class="film-logo" style="background:#0e2436">' +
+        '<span class="fl-emoji">🖼️</span>' +
+        '<span class="fl-name" style="color:#ffd23f;text-shadow:2px 2px 0 #061018">Photo Gallery</span>' +
+      '</div>';
+    gal.addEventListener('click', function () { window.location.href = '/tve-holiday26/gallery'; });
+    grid.appendChild(gal);
+  })();
+
   function loadPoster(btn, t, i) {
     if (!t.wiki || i >= t.wiki.length) return; // styled card stays
     fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.wiki[i].replace(/ /g, '_')))
