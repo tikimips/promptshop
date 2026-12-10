@@ -29,8 +29,6 @@ const THEMES: Record<string, string> = {
     'rendered as vintage 1960s stop-motion holiday-special puppets with charming simplified felt-and-wood doll features and visible hand-crafted texture, standing in a sparkling stylized snowbank landscape of ice and pine trees beside a young fawn reindeer whose bright red nose glows like a lightbulb, a jolly snowman strumming a banjo and striped candy-cane signposts nearby, warm retro Christmas-card lighting',
   thirtyrock:
     'backstage at a big-network late-night sketch-comedy TV show inside a famous Art Deco Manhattan skyscraper — posed in the chaotic writers room among coffee cups, takeout containers and stacks of cue cards, the glowing studio stage visible through glass behind them, peacock-hued studio branding, snappy sitcom energy',
-  snl:
-    'standing center stage on a legendary live New York late-night sketch-comedy home-base stage, brick studio floor and a glittering New York City skyline arch backdrop, cue cards held just out of frame, boom mic overhead, applause sign lit and studio audience visible, electric Saturday-night live-broadcast energy',
   tomsgift:
     'in a gloriously over-the-top Canadian tableau: wearing knit toques, earflap hats and plaid flannel, seated behind a table of stubby beer bottles and plates of back bacon in front of a purple-and-blue GREAT WHITE NORTH world-map backdrop, a proud red-serge Mountie in a wide-brimmed campaign hat giving a thumbs-up beside them, snowshoes and hockey sticks on the wall, a friendly moose peeking into frame and maple leaves drifting down',
   grinch:
