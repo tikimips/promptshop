@@ -74,6 +74,7 @@
     <div id="lbActions">
       <button class="lb-btn" id="lbDownload">⬇ Save</button>
       <button class="lb-btn" id="lbShare">⤴ Share</button>
+      <button class="lb-btn" id="lbQr">▦ QR</button>
       <button class="lb-btn" id="lbDelete" style="color:#ff8a96;">🗑 Delete</button>
     </div>
   </div>
@@ -85,6 +86,13 @@
   <div id="filmstrip"></div>
 </div>
 
+<div id="qrBox" style="display:none;position:fixed;inset:0;z-index:70;background:rgba(5,5,10,.82);align-items:center;justify-content:center;flex-direction:column;cursor:pointer;">
+  <div style="background:#fff;border-radius:18px;padding:1.4rem 1.4rem 1rem;text-align:center;">
+    <div id="qrCode" style="width:220px;height:220px;"></div>
+    <div style="color:#000;font-weight:600;margin-top:.8rem;font-size:.95rem;">Scan to save this photo</div>
+  </div>
+  <div style="color:#fff;margin-top:1rem;font-size:.9rem;">Tap anywhere to close</div>
+</div>
 <div id="toast">Saved</div>
 
 <script>
@@ -181,6 +189,7 @@
     if (i < 0 || i >= photos.length) return;
     current = i;
     lbImg.src = photos[i].url;
+    var qb = document.getElementById('qrBox'); if (qb) qb.style.display = 'none';
     lbCount.textContent = (i + 1) + ' / ' + photos.length;
     var thumbs = filmstrip.children;
     for (var k = 0; k < thumbs.length; k++) thumbs[k].classList.toggle('active', k === i);
@@ -268,6 +277,27 @@
       show(Math.min(i, photos.length - 1));
     }).catch(function () { showToast('Could not delete'); });
   });
+
+  // QR for the open photo
+  var qrBox = $('qrBox');
+  function showQr() {
+    if (current < 0) return;
+    var url = photos[current].url;
+    var render = function () {
+      var el = document.getElementById('qrCode');
+      el.innerHTML = '';
+      new QRCode(el, { text: url, width: 220, height: 220, correctLevel: QRCode.CorrectLevel.M });
+      qrBox.style.display = 'flex';
+    };
+    if (window.QRCode) { render(); return; }
+    var sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+    sc.onload = render;
+    sc.onerror = function () { showToast('QR unavailable'); };
+    document.head.appendChild(sc);
+  }
+  $('lbQr').addEventListener('click', showQr);
+  qrBox.addEventListener('click', function () { qrBox.style.display = 'none'; });
 
   $('lbShare').addEventListener('click', function () {
     if (current < 0) return;
