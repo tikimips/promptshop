@@ -152,6 +152,17 @@
   /* Festive layer on every screen (attract has its own richer set on top) */
   #festive { position: fixed; inset: 0; pointer-events: none; z-index: 28; }
 
+
+  /* ===== Mini UNO cards (replace bowling decor on Growth pages) ===== */
+  .ucard { position: absolute; width: 46px; height: 66px; border-radius: 9px; border: 3px solid #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.5rem; color: #fff;
+    text-shadow: 2px 2px 0 rgba(0,0,0,.35); pointer-events: none; animation: bob 5s ease-in-out infinite;
+    box-shadow: 0 6px 14px rgba(0,0,0,.45); }
+  .ucard::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; border: 2.5px solid rgba(255,255,255,.75);
+    transform: rotate(-28deg); }
+  .ucard.red { background: #e53935; } .ucard.yel { background: #f9a825; } .ucard.grn { background: #43a047; } .ucard.blu { background: #1e88e5; }
+  .ucard.sm { width: 36px; height: 52px; font-size: 1.1rem; border-width: 2.5px; }
+
   canvas.work { display: none; }
   #orientPortrait, #orientLandscape { display: none !important; }
 </style>
@@ -161,19 +172,19 @@
   <!-- Screen 1: Attract -->
   <div id="attract" class="screen active">
     <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <span class="deco" style="top:12%;left:7%;font-size:4.2rem;">🎳</span>
+    <span class="ucard red" style="top:12%;left:7%;">7</span>
     <span class="deco" style="top:58%;left:4%;font-size:3.2rem;animation-delay:1.2s;">🎄</span>
     <span class="deco" style="top:80%;left:12%;font-size:3.4rem;animation-delay:.6s;">🎁</span>
     <span class="deco" style="top:30%;left:14%;font-size:2.6rem;animation-delay:2.1s;">🧦</span>
-    <span class="deco" style="top:14%;right:8%;font-size:4.2rem;animation-delay:.9s;">🎳</span>
+    <span class="ucard blu" style="top:14%;right:8%;animation-delay:.9s;">+2</span>
     <span class="deco" style="top:52%;right:5%;font-size:3.4rem;animation-delay:1.7s;">⛄</span>
     <span class="deco" style="top:78%;right:11%;font-size:3rem;animation-delay:.3s;">🔔</span>
     <span class="deco" style="top:33%;right:15%;font-size:2.6rem;animation-delay:2.6s;">❄️</span>
     <span class="deco" style="top:6%;left:42%;font-size:2.4rem;animation-delay:1.4s;">⭐</span>
-    <span class="deco" style="bottom:6%;left:40%;font-size:3.6rem;animation-delay:2s;">🎳</span>
-    <span class="obll r" style="top:70%;left:22%;animation-delay:.8s;"></span>
-    <span class="obll g" style="top:22%;right:24%;animation-delay:1.9s;"></span>
-    <span class="obll gold" style="bottom:12%;right:22%;animation-delay:.2s;"></span>
+    <span class="ucard grn" style="bottom:6%;left:40%;animation-delay:2s;">⇄</span>
+    <span class="ucard yel" style="top:70%;left:22%;animation-delay:.8s;">4</span>
+    <span class="ucard red" style="top:22%;right:24%;animation-delay:1.9s;">⊘</span>
+    <span class="ucard blu" style="bottom:12%;right:22%;animation-delay:.2s;">9</span>
     <div class="cam-wrap">
       <span class="cam">📸</span>
       <span class="spark s1">🎄</span>
@@ -248,10 +259,10 @@
 
 <div id="festive">
   <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <span class="deco" style="top:5%;left:2.5%;font-size:2.4rem;">🎳</span>
-  <span class="deco" style="top:5%;right:2.5%;font-size:2.4rem;animation-delay:1.1s;">🎳</span>
-  <span class="obll r" style="bottom:4%;left:2.5%;width:44px;height:44px;animation-delay:.6s;"></span>
-  <span class="obll g" style="bottom:4%;right:2.5%;width:44px;height:44px;animation-delay:1.8s;"></span>
+  <span class="ucard sm grn" style="top:5%;left:2.5%;">1</span>
+  <span class="ucard sm red" style="top:5%;right:2.5%;animation-delay:1.1s;">+4</span>
+  <span class="ucard sm blu" style="bottom:4%;left:2.5%;animation-delay:.6s;">⇄</span>
+  <span class="ucard sm yel" style="bottom:4%;right:2.5%;animation-delay:1.8s;">6</span>
   <span class="deco" style="top:46%;left:1.5%;font-size:1.9rem;animation-delay:2.3s;">❄️</span>
   <span class="deco" style="top:46%;right:1.5%;font-size:1.9rem;animation-delay:.9s;">❄️</span>
 </div>
@@ -274,7 +285,7 @@
   // Movie tiles: styled text "logos" per film (attach official logo images
   // any time and they can be swapped in like the NBC tile).
   var TEAMS = [
-    { key: 'lebowski',   name: 'The Big Lebowski',  emoji: '\uD83C\uDFB3', bg: '#2b1d0e', fg: '#e8c87a', sh: '#140d05' },
+    { key: 'lebowski',   name: 'The Big Lebowski',  emoji: '\uD83E\uDD43', bg: '#2b1d0e', fg: '#e8c87a', sh: '#140d05' },
     { key: 'kingpin',    name: 'Kingpin',           emoji: '\uD83D\uDC51', bg: '#3a1030', fg: '#ffd23f', sh: '#1a0715' },
     { key: 'uno',        name: 'UNO Superfans',     emoji: '\uD83C\uDCCF', bg: '#8e0000', fg: '#ffd23f', sh: '#3a0505' },
     { key: 'sweater',    name: 'Ugly Sweater',      emoji: '\uD83E\uDDF6', bg: '#3a1020', fg: '#ff9ecf', sh: '#1a0710' },
