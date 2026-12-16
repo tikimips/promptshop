@@ -31,6 +31,8 @@ const THEMES: Record<string, string> = {
     'backstage at a big-network late-night sketch-comedy TV show inside a famous Art Deco Manhattan skyscraper — posed in the chaotic writers room among coffee cups, takeout containers and stacks of cue cards, the glowing studio stage visible through glass behind them, peacock-hued studio branding, snappy sitcom energy',
   tomsgift:
     'in a gloriously over-the-top Canadian tableau: wearing knit toques, earflap hats and plaid flannel, seated behind a table of stubby beer bottles and plates of back bacon in front of a purple-and-blue GREAT WHITE NORTH world-map backdrop, a proud red-serge Mountie in a wide-brimmed campaign hat giving a thumbs-up beside them, snowshoes and hockey sticks on the wall, a friendly moose peeking into frame and maple leaves drifting down',
+  uno:
+    'as absolutely over-the-top superfans of a classic four-color card game, decked head to toe in vivid red, yellow, green and blue: full face paint split into the four card colors, giant colored mohawk and afro wigs, spiked hats covered in playing cards, capes and jerseys printed with oversized cards bearing white oval swooshes, big numbers, SKIP and REVERSE arrow symbols and a draw-four of stacked colored cards, chunky rings, bead necklaces and wristbands in the card colors, waving giant foam cards while tiny card confetti falls, raucous stadium-superfan energy cranked all the way up',
   grinch:
     'transformed into live-action Whoville residents in a whimsical live-action storybook holiday-fantasy style — each person gets a playfully upturned button nose, rosy wind-bitten cheeks and an extravagant gravity-defying swooped hairdo, while keeping their real facial features, skin tone and expressions clearly recognizable — in a snow-covered storybook mountain village with curly candy-colored architecture, swirling snowflakes and glowing lanterns, a grumpy furry green creature in a baggy red Santa coat sneaking INTO the photo from one side — only about half of his body visible, cut off by the edge of the frame as if caught mid-creep, smirking right at the camera',
   blades:
@@ -145,7 +147,7 @@ async function tryGemini(prompt: string, faces: string[]): Promise<{ image?: str
 }
 
 export async function POST(req: Request) {
-  let body: { imagesB64?: string[]; imageB64?: string; theme?: string };
+  let body: { imagesB64?: string[]; imageB64?: string; theme?: string; bucket?: string };
   try {
     body = await req.json();
   } catch {
@@ -163,7 +165,8 @@ export async function POST(req: Request) {
   const prompt = buildPrompt(theme, faces.length);
 
   const finish = async (d: string) => {
-    await saveToGallery(d, `holiday-${theme}`, 'holiday26').catch(() => {});
+    const bucket = body.bucket === 'growth26' ? 'growth26' : 'holiday26';
+    await saveToGallery(d, `holiday-${theme}`, bucket).catch(() => {});
     return NextResponse.json({ image: d });
   };
 
