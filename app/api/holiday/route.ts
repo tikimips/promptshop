@@ -33,6 +33,8 @@ const THEMES: Record<string, string> = {
     'in a gloriously over-the-top Canadian tableau: wearing knit toques, earflap hats and plaid flannel, seated behind a table of stubby beer bottles and plates of back bacon in front of a purple-and-blue GREAT WHITE NORTH world-map backdrop, a proud red-serge Mountie in a wide-brimmed campaign hat giving a thumbs-up beside them, snowshoes and hockey sticks on the wall, a friendly moose peeking into frame and maple leaves drifting down',
   uno:
     'as absolutely over-the-top superfans of a classic four-color card game, decked head to toe in vivid red, yellow, green and blue: full face paint split into the four card colors, giant colored mohawk and afro wigs, spiked hats covered in playing cards, capes and jerseys printed with oversized cards bearing white oval swooshes, big numbers, SKIP and REVERSE arrow symbols and a draw-four of stacked colored cards, chunky rings, bead necklaces and wristbands in the card colors, raucous stadium-superfan energy cranked all the way up — no cards floating or falling through the air',
+  grinchcoaster:
+    'riding together in the front car of a roller coaster mid-plunge through a snowy nighttime storybook mountain village of curly candy-colored houses, hands up and screaming with joy, snow spraying off the icy track, strings of holiday lights whipping past — and squeezed into the car right behind them, a grumpy furry green creature in a baggy red Santa coat gripping the safety bar and grinning wickedly, flying snowflakes and slight motion blur, dynamic coaster-camera action-photo angle',
   grinch:
     'transformed into live-action Whoville residents in a whimsical live-action storybook holiday-fantasy style — each person gets a playfully upturned button nose, rosy wind-bitten cheeks and an extravagant gravity-defying swooped hairdo, while keeping their real facial features, skin tone and expressions clearly recognizable — in a snow-covered storybook mountain village with curly candy-colored architecture, swirling snowflakes and glowing lanterns, a grumpy furry green creature in a baggy red Santa coat sneaking INTO the photo from one side — only about half of his body visible, cut off by the edge of the frame as if caught mid-creep, smirking right at the camera',
   blades:
@@ -173,6 +175,12 @@ export async function POST(req: Request) {
   // Some themes get a fallback ladder: if both engines refuse the full
   // scene, progressively softer variants keep the booth from erroring.
   const prompts: string[] = [prompt];
+  if (theme === 'grinchcoaster') {
+    prompts.push(prompt.replace(
+      ' — and squeezed into the car right behind them, a grumpy furry green creature in a baggy red Santa coat gripping the safety bar and grinning wickedly',
+      ''
+    ));
+  }
   if (theme === 'grinch') {
     prompts.push(
       prompt.replace(
