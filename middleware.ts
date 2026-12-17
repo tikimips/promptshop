@@ -120,6 +120,7 @@ export const config = {
     '/architecture', '/architecture/:path*',
     '/tve-holiday26', '/tve-holiday26/:path*', '/api/holiday', '/api/holiday/:path*',
     '/growth-holiday26', '/growth-holiday26/:path*',
+    '/growth_tve_holiday26', '/growth_tve_holiday26/:path*',
     '/tveggo-gallery-26', '/tveggo-gallery-26/:path*', '/api/gallery', '/api/gallery/:path*',
     '/cindy', '/cindy/:path*',
     '/cindy-gallery', '/cindy-gallery/:path*',

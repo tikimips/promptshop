@@ -3,6 +3,12 @@ const nextConfig = {
   images: {
     domains: ['api.dicebear.com', 'images.unsplash.com'],
   },
+  async redirects() {
+    return [
+      { source: '/growth-holiday26/gallery', destination: '/growth_tve_holiday26/gallery', permanent: false },
+      { source: '/growth_tve_holiday26', destination: '/growth-holiday26', permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       { source: '/superhero', destination: '/superhero/index.html' },
@@ -16,7 +22,7 @@ const nextConfig = {
       { source: '/film/upload', destination: '/film/upload/index.html' },
       { source: '/architecture', destination: '/architecture/index.html' },
       { source: '/growth-holiday26', destination: '/growth-holiday26/index.html' },
-      { source: '/growth-holiday26/gallery', destination: '/growth-holiday26/gallery/index.html' },
+      { source: '/growth_tve_holiday26/gallery', destination: '/growth_tve_holiday26/gallery/index.html' },
       { source: '/tve-holiday26', destination: '/tve-holiday26/index.html' },
       { source: '/tve-holiday26/gallery', destination: '/tve-holiday26/gallery/index.html' },
       { source: '/tveggo-gallery-26', destination: '/tveggo-gallery-26/index.html' },
